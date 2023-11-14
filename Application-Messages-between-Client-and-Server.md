@@ -1,0 +1,27 @@
+# Description 📜
+In this page we will describe all the messages that the client send to the Server and viceversa.<br><br>
+
+# Client to Server 📨
+
+When the client connects to the server, it sends a message indicating its running version to track the number of clients for each version connected simultaneously. 
+
+### Connection Message Examples:
+- Desktop App: `{"type":"connection", "version": "desktop"}` 🖥️
+- Mobile App: `{"type":"connection", "version": "app"}` 📱 <br><br>
+
+When the client wants to display a message on the screen, it sends the following JSON, replacing "value" with the actual message:
+
+### Show Message Example:
+`{"type": "show", "value": "Hello World"}` 💬 <br><br><br>
+
+# Server to Client 📨
+### Message on connect:
+  {"type": "conexion"} 🌐
+
+...
+
+<br><br>
+
+Note: The program is under development, and its features may change in future updates. 🔧
+
+
