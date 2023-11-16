@@ -12,16 +12,23 @@ When the client connects to the server, it sends a message indicating its runnin
 When the client wants to display a message on the screen, it sends the following JSON, replacing "value" with the actual message:
 
 ### Show Message Example:
-`{"type": "show", "value": "Hello World"}` 💬 <br><br><br>
+   `{"type": "show", "value": "Hello World"}` 💬 
+
+### Login Message:
+   `{"type":"login", "user":"userName", "password":"userPassword"}` 🪪
+
+<br><br><br>
 
 # Server to Client 📨
 ### Message on connect:
-  {"type": "conexion"} 🌐
+  `{"type": "conexion"}` 🌐
+
+### Login confirm/reject:
+   `{"type":"login", "value":"true/false"}`✅/❌
 
 ...
 
 <br><br>
 
 Note: The program is under development, and its features may change in future updates. 🔧
-
 
