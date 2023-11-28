@@ -9,24 +9,43 @@ When the client connects to the server, it sends a message indicating its runnin
 - Desktop App: `{"type":"connection", "version": "desktop"}` 🖥️
 - Mobile App: `{"type":"connection", "version": "app"}` 📱 <br><br>
 
-When the client wants to display a message on the screen, it sends the following JSON, replacing "value" with the actual message:
-
-### Show Message Example:
-   `{"type": "show", "value": "Hello World"}` 💬 
-
 ### Login Message:
    `{"type":"login", "user":"userName", "password":"userPassword"}` 🪪
 
-<br><br><br>
+When the client wants to display a message on the screen, it sends the following JSON, replacing "value" with the actual message:
+
+### Show Message Example:
+   `{"type": "show", "value": "Hello World", "user": "userName"}` 💬 
+
+### Show Image Example: 
+   `{'type':'image', 'value': 'Base64image'}` 🖼
+
+### Ask for active users:
+   `{'type': 'usersList'}` 👨‍👩‍👧‍👦❓
+
+<br><br>
 
 # Server to Client 📨
+## Private
 ### Message on connect:
   `{"type": "conexion"}` 🌐
 
 ### Login confirm/reject:
-   `{"type":"login", "value":"true/false"}`✅/❌
+   `{"type":"login", "value":"true/false"}` ✅/❌
 
-...
+### Response To Active Users:
+   `{'type': 'usersOnline', 'value': [{'id':{'plataforma': 'app', 'usuario': 'Ronald'}]`👨‍👩‍👧‍👦
+
+## Broadcast
+
+### When Some User Connects:
+   `{'type': 'connection', 'value': totalConnectionsNumber}` ✅
+
+### When Some User Disconnects:
+   `{'type': 'disconnection', 'value': totalConnectionsNumber}` ❌
+
+### When Some User Sends A Message:
+   `{'type': 'sendMessage', 'value': userName}` 📨
 
 <br><br>
 
